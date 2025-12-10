@@ -1,0 +1,46 @@
+\\ printing pattern using loops
+#include <stdio.h>
+#include <stdlib.h> // For the min function logic if not writing manually
+
+// Helper function to find the minimum of two integers
+int min(int a, int b) {
+    return (a < b) ? a : b;
+}
+
+void print_pattern(int n) {
+    // The side length of the square is 2n - 1
+    int size = 2 * n - 1;
+    
+    // Outer loop for rows (i)
+    for (int i = 0; i < size; i++) {
+        // Inner loop for columns (j)
+        for (int j = 0; j < size; j++) {
+            
+            // 1. Calculate the distance from the top and bottom edges (i)
+            int distance_i = min(i, size - 1 - i);
+            
+            // 2. Calculate the distance from the left and right edges (j)
+            int distance_j = min(j, size - 1 - j);
+            
+            // 3. Find the overall minimum distance (d_min) to the closest edge
+            int min_distance = min(distance_i, distance_j);
+            
+            // 4. Calculate the value: n minus the minimum distance
+            // Since distance is 0 at the edge (value n) and max at the center (value 1),
+            // the value is n - distance.
+            int value = n - min_distance;
+            
+            // Print the value followed by a space
+            printf("%d ", value);
+        }
+        // Print a newline after each row is complete
+        printf("\n");
+    }
+}
+
+int main() {
+    int n;
+    scanf("%d", &n);
+    print_pattern(n);
+    return 0;
+}
